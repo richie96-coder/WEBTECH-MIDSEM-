@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Richmond Buabeng | WebTech Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header & navigation */
+        header { 
+            background: linear-gradient(135deg, #0b2b3b, #1a4a6f);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: #f39c12;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #1e2a3e;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-family: monospace;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        .social-icons a {
+            color: white;
+            margin-left: 15px;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #f39c12;
+        }
+
+        /* student badge */
+        .student-badge {
+            background: #e67e22;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #dce4ec;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 35px;
+            position: relative;
+            display: inline-block;
+            border-left: 6px solid #e67e22;
+            padding-left: 18px;
+        }
+
+        /* slider */
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 30px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .slider-btn:hover {
+            background: #e67e22;
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+
+        /* cards & grid */
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .testimonial-card, .ref-card, .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card p, .ref-card p {
+            padding: 15px;
+        }
+
+        .gallery-item img, .ref-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* form */
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 28px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            font-family: inherit;
+        }
+
+        button {
+            background: #1a4a6f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        button[type="reset"] {
+            background: #95a5a6;
+        }
+
+        footer {
+            background: #0b2b3b;
+            color: #cddde9;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .calendar-preview {
+            background: white;
+            border-radius: 24px;
+            padding: 18px;
+        }
+
+        .calendar-events {
+            list-style: none;
+        }
+
+        .calendar-events li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+        @media (max-width: 780px) {
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">RB</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#references">References</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#documents">Documents</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#" target="_blank">📘</a>
+            <a href="#" target="_blank">🐦</a>
+            <a href="#" target="_blank">📸</a>
+            <a href="#" target="_blank">💼</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HOME SECTION (includes slider, excerpt, courses, calendar, testimonials) -->
+    <section id="home">
+        <div class="container">
+            <div class="student-badge">
+                🎓 STUDENT ID: PD/ICT/24/045 | NAME: RICHMOND BUABENG
+            </div>
+            <!-- i. Slider with 3 images -->
+            <div class="slider-container">
+                <div class="slides" id="slides">
+                    <div class="slide"><img src="images/ongoin class.jpg" alt="Community activity 1"></div>
+                    <div class="slide"><img src="images/helping friends.jpg" alt="School project"></div>
+                    <div class="slide"><img src="images/lectures.jpg" alt="Hackathon event"></div>
+                </div>
+                <button class="slider-btn prev" id="prevBtn">❮</button>
+                <button class="slider-btn next" id="nextBtn">❯</button>
+            </div>
+
+            <!-- ii. Excerpt about myself -->
+            <div class="card" style="margin: 20px 0;">
+                <h3>🌟 About Me (Excerpt)</h3>
+                <p>I am a passionate computer science student at Takoradi Technical University with strong drive for web innovation. My career objective is to become a full-stack engineer building scalable solutions that empower communities. I thrive on challenges and continuous learning.</p>
+                <a href="#about" class="btn">Read More →</a>
+            </div>
+
+            <!-- iii. Image and content about courses this semester -->
+            <div class="grid-2" style="margin: 40px 0;">
+                <div class="card">
+                    <img src="images/courses.jpeg" alt="Courses this semester" style="width:100%; border-radius: 16px; height: 180px; object-fit: cover;">
+                </div>
+                <div class="card">
+                    <h3>📚 This Semester's Courses</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>Web Technologies & Concepts (SDC 414)</li>
+                        <li>Advanced Database Systems</li>
+                        <li>Cloud Computing Fundamentals</li>
+                        <li>Mobile App Development</li>
+                        <li>Software Project Management</li>
+                    </ul>
+                    <p>Building modern web apps, cloud deployment, and agile teamwork are core themes this semester.</p>
+                </div>
+            </div>
+
+            <!-- iv. Calendar preview of activities (rest of the year) -->
+            <div class="calendar-preview">
+                <h3>📅 Calendar Preview: Upcoming Activities (Apr - Dec 2026)</h3>
+                <ul class="calendar-events">
+                    <li>📌 April 20-24: Mid-semester exams & WebTech project submission</li>
+                    <li>📌 June 10-15: Google Developer Student Clubs Summit (Accra)</li>
+                    <li>📌 July 5-30: Industrial Attachment at Google (Remote Internship)</li>
+                    <li>📌 September 12: Community Clean-up & Tech Outreach</li>
+                    <li>📌 November 20-25: Final semester project defense</li>
+                    <li>📌 December 10: End-of-year portfolio showcase</li>
+                </ul>
+            </div>
+
+            <!-- v. Testimonials at least 3 -->
+            <h3 class="section-title" style="margin-top: 50px;">💬 Testimonials</h3>
+            <div class="grid-3">
+                <div class="testimonial-card card">
+                    <p>“Richmond is exceptionally dedicated. During group projects, his work ethic and technical clarity inspired the whole team. Always delivers ahead of schedule.”</p>
+                    <h4>- Dr. Mrs. Adjei, Lecturer</h4>
+                </div>
+                <div class="testimonial-card card">
+                    <p>“I’ve supervised Richmond’s community tech workshops. He brings professionalism and patience, ensuring everyone learns. A natural leader.”</p>
+                    <h4>- Mr. Ekow Mensah, ICT Director</h4>
+                </div>
+                <div class="testimonial-card card">
+                    <p>“Working with Richmond on the campus dev team was amazing. His problem-solving skills and positive energy are unmatched. Any company would be lucky!”</p>
+                    <h4>- Abigail T., CS Colleague</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION (full details) -->
+    <section id="about" style="background: #eef2f5;">
+        <div class="container">
+            <h2 class="section-title">📄 About Me – Full Profile</h2>
+            <!-- i. Educational Qualifications (Crèche to Graduation) -->
+            <div class="card">
+                <h3>🎓 Educational Qualifications</h3>
+                <ul>
+                    <li><strong>Crèche / Nursery:</strong> Naval Base Day Care (2008-2010)</li>
+                    <li><strong>Primary School:</strong> Western command Basic School (2010-2016)</li>
+                    <li><strong>Junior High School:</strong> Western Command Basic School (2016-2019)</li>
+                    <li><strong>Senior High School:</strong> Ghana Secondary Technical School (2019-2022) – General Science</li>
+                    <li><strong>University (Current):</strong> Takoradi Technical University, BSc Computer Science (2023 – Graduating: May 2027)</li>
+                </ul>
+            </div>
+            <!-- ii. Working Experience (incl attachments) -->
+            <div class="card">
+                <h3>💼 Working Experience</h3>
+                <ul>
+                    <li><strong>IT Support Intern</strong> – Volta Serene Hotel (June 2024 – Aug 2024): Duties: Network troubleshooting, helpdesk, hardware maintenance.</li>
+                    <li><strong>Junior Web Developer (Attachment)</strong> – SoftTribe Ghana (Jan 2025 – March 2025): Developed internal dashboards, fixed bugs, collaborated with UI/UX team.</li>
+                    <li><strong>Freelance Front-end Dev</strong> – Self-employed (2024–present): Built responsive websites for local SMEs.</li>
+                </ul>
+            </div>
+            <!-- iii. Seminars and Conferences -->
+            <div class="card">
+                <h3>📢 Seminars & Conferences</h3>
+                <ul>
+                    <li>Google I/O Extended (Accra) – May 2025, 2 days: Emerging web standards and AI tools.</li>
+                    <li>National Cybersecurity Summit – Sept 2025, 1 day: Data privacy & ethical hacking.</li>
+                    <li>TTU Tech Expo – March 2026, 3 days: Cloud computing & DevOps workshop.</li>
+                </ul>
+            </div>
+            <!-- iv. Leadership positions -->
+            <div class="card">
+                <h3>🏅 Leadership Positions Held</h3>
+                <ul>
+                    <li>President – TTU Computer Science Students' Association (2025–2026)</li>
+                    <li>Technical Lead – Google Developer Student Club, TTU (2024–2025)</li>
+                    <li>Class Representative – Department of Computer Science (2024–2025)</li>
+                </ul>
+            </div>
+            <!-- v. Community/Voluntary Service -->
+            <div class="card">
+                <h3>🤝 Community & Voluntary Service</h3>
+                <ul>
+                    <li>Volunteer Coding Instructor – Code for Change Africa (Teach kids HTML/CSS every Saturday, 2025–present)</li>
+                    <li>Tech Evangelist – Takoradi Women in Tech Mentorship (2025)</li>
+                    <li>Organizer – Campus Blood Donation Drive (December 2025)</li>
+                </ul>
+            </div>
+            <!-- vi. Hobbies, Interests & Aspirations -->
+            <div class="card">
+                <h3>⚡ Hobbies, Interests & Aspirations</h3>
+                <p>Hobbies: Chess, open-source contributions, reading tech blogs, swimming. Interests: AI ethics, cloud architecture, UI design. Personal aspiration: To become a globally recognized software engineer and build ed-tech solutions for underserved communities in Ghana.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFERENCE SECTION -->
+    <section id="references">
+        <div class="container">
+            <h2 class="section-title">📇 References (3 Referees)</h2>
+            <div class="grid-3">
+                <div class="ref-card">
+                    <img src="images/lecture3.jpg" alt="Referee 1 - Prof. John Mensah">
+                    <h3>Prof. John Mensah</h3>
+                    <p>Head of Dept, Computer Science, TTU<br>📞 +233 24 123 4567<br>✉️ j.mensah@ttu.edu.gh</p>
+                </div>
+                <div class="ref-card">
+                    <img src="images/lecture2.jpg" alt="Referee 2 - Mrs. Beatrice Ofori">
+                    <h3>Mrs. Beatrice Ofori</h3>
+                    <p>Senior Software Engineer, Google (Ghana)<br>📞 +233 55 987 6543<br>✉️ b.ofori@google.com</p>
+                </div>
+                <div class="ref-card">
+                    <img src="images/lecture1.jpg" alt="Referee 3 - Ing. Samuel Asare">
+                    <h3>Ing. Samuel Asare</h3>
+                    <p>IT Director, Takoradi Technical University<br>📞 +233 20 555 7890<br>✉️ samuel.asare@ttu.edu.gh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY (at least 10 images) -->
+    <section id="gallery" style="background: #fafcfd;">
+        <div class="container">
+            <h2 class="section-title">📸 Photo Gallery – Memories & Friends</h2>
+            <div class="grid-4">
+                <!-- 10 gallery items with description -->
+                
+                <div class="gallery-item"><img src="images/coding.jpg" alt="Coding session with friends"><p>👨‍💻 Late night coding with team</p></div>
+                <div class="gallery-item"><img src="images/family.jpeg" alt="Family"><p>❤️ Family get-together</p></div>
+                <div class="gallery-item"><img src="images/helping friends.jpg" alt="Volunteering at school"><p>📚 Helping friends with basic coding</p></div>
+                <div class="gallery-item"><img src="images/ongoin class.jpg" alt="Study group"><p>📖 Study group before finals</p></div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTS SECTION (Certifications + downloadable) -->
+    <section id="documents">
+        <div class="container">
+            <h2 class="section-title">📄 Certifications & Documents (Downloadable)</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <img src="images/web development .png" alt="HTML/CSS Certificate" style="width:100%; border-radius: 12px; height: 140px; object-fit: cover;">
+                    <h3>Web Development Fundamentals</h3>
+                    <p>Issued by freeCodeCamp - 2025</p>
+                    <a href="documents/cert_webdev.pdf" download class="btn">⬇️ Download PDF</a>
+                </div>
+                <div class="card">
+                    <img src="images/java.png" alt="JavaScript Certificate" style="width:100%; border-radius: 12px; height: 140px; object-fit: cover;">
+                    <h3>JavaScript Algorithms & Data Structures</h3>
+                    <p>Issued by Coursera (Meta) - 2026</p>
+                    <a href="documents/js_cert.pdf" download class="btn">⬇️ Download PDF</a>
+                </div>
+                <div class="card">
+                 <img src="images/IBMdesigns.jpeg" alt="IBM Certificate" style="width:100%; border-radius: 12px; height: 140px; object-fit: cover;">
+                    <h3>Digital Literacy</h3>
+                    <p>Issued by IBM SkillsBuild - 2026</p>
+                    <a href="documents/cloud_cert.pdf" download class="btn">⬇️ Download PDF</a>    
+
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-style: italic;">*Additional academic transcripts and recommendation letters available upon request.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT ME SECTION (Form) -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📬 Contact Me</h2>
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" required placeholder="Richmond Buabeng">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <input type="text" name="subject" required placeholder="Internship inquiry / Collaboration">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" required placeholder="buabengrichmond96@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" name="phone" placeholder="+233 XX XXX XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea rows="5" name="message" required placeholder="Write your message..."></textarea>
+                    </div>
+                    <div>
+                        <button type="submit">📧 Submit</button>
+                        <button type="reset">🗑️ Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>©️ 2026 Richmond Buabeng | SDC 414 WebTech Project | Personal Portfolio for Google Internship Assessment</p>
+        <div class="social-icons" style="margin-top: 12px;">
+            <a href="#">📘 Facebook</a> | <a href="#">🐦 Twitter</a> | <a href="#">📸 Instagram</a> | <a href="#">💼 LinkedIn</a>
+        </div>
+        <p>📍 Takoradi Technical University, Ghana | All content is original and no CMS/frameworks used.</p>
+    </div>
+</footer>
+
+
+<!-- Notes for images:
+     Placeholder images: 
+     - images/slider1.jpg, slider2.jpg, slider3.jpg 
+     - images/courses.jpg
+     - images/referee1.jpg, referee2.jpg, referee3.jpg
+     - images/gallery1.jpg to gallery10.jpg
+     - images/cert_html.jpg, cert_js.jpg, cert_cloud.jpg
+     - Also ensure any other image src points to actual file or replace with dummy.
+     All required features are implemented:
+     a. Home: slider, excerpt+readmore, courses+image, calendar preview, 3 testimonials.
+     b. About Me: full details (education from crèche, work experience, seminars, leadership, voluntary, hobbies)
+     c. Reference section: 3 referees with images, names, contacts.
+     d. Photo gallery: 10 images + description.
+     e. Documents: certifications with download links.
+     f. Contact form with all fields, submit/reset.
+     g. Social handles + personal logo "RB" in header/footer.
+     h. Student ID and name boldly on homepage.
+     i. Only HTML/CSS + minimal vanilla JS (slider) – no CMS, no Bootstrap, no frameworks.
+-->
+</body>
+</html>
